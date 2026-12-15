@@ -75,9 +75,9 @@
 
 2 - Instale todas as dependências
 
----
+```sh
     yarn install
----
+```
 
 4 - Acesse a rota principal
 
@@ -87,23 +87,23 @@
 
 #### Testes unitários
 
----
+```sh
     yarn test:unit
----
+```
 
 #### Testes de integração
 
 1 - Rode a aplicação em modo de desenvolvimento
 
----
+```sh
     yarn run dev
----
+```
 
 1 - Rode os testes de integração no repositório /tests
 
----
+```sh
     yarn test:integration
----
+```
 
 ### endpoints
 
@@ -113,9 +113,9 @@ Retorna todos os posts criados no banco de dados
 
 ##### Exemplo
 
----
+```sh
     http://localhost:5000/v1/posts
----
+```
 
 **_POST_** /posts (em desenvolvimento)
 
@@ -123,12 +123,12 @@ Cria um novo post no banco de dados. Todos os campos são obrigatórios
 
 ##### Exemplo
 
----
+```json
     body {
         author: 'author@email.com',
         content: 'Tuite de exemplo'
     }
----
+```
 
 **Desafios sugeridos**
 
