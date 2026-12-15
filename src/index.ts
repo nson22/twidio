@@ -1,5 +1,8 @@
 import { app } from './app'
+import createConnection from './database'
 
-app.listen(process.env.PORT || 5000, () => {
-  console.log(`Server on port ${process.env.PORT} \nhttp://localhost:${process.env.PORT}`)
+createConnection().then(() => {
+  app.listen(process.env.PORT || 5000, () => {
+    console.log(`Server on port ${process.env.PORT} \nhttp://localhost:${process.env.PORT}`)
+  })
 })

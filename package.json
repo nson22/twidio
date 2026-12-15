@@ -10,7 +10,7 @@
     "test:unit": "jest src",
     "test:integration": "jest tests",
     "start": "node ./build/index.js",
-    "build": "rm -rf ./build && tsc",
+    "build": "rm -rf ./build && tsc -p tsconfig.build.json",
     "service:dev": "export PORT=5000 && yarn build && yarn start",
     "lint": "eslint .",
     "lint:fix": "eslint --fix --ext .js,.ts ."

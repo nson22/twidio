@@ -1,29 +1,42 @@
-import mockConnection from '../__mocks__/mockConnection'
-import { Post } from '../entities/Post'
-import { getMockContentList } from '../__mocks__/mockContentList'
 import { GetAllPostService } from './GetAllPostService'
-
-jest.mock('../repositories/PostRepository')
-
-const postRepositoryMock = require('../repositories/PostRepository')
-const getAllPostService = new GetAllPostService(postRepositoryMock)
+import { PostRepository } from '../repositories/PostRepository'
+import { getMockContentList } from '../__mocks__/mockContentList'
 
 describe('GetAllPostService', () => {
-  const mockPostList: Post[] = getMockContentList()
+  it('retorna todos os posts', async () => {
+    const mockPostList = getMockContentList()
+    
+    const postRepositoryMock = {
+      getAll: jest.fn().mockResolvedValue(mockPostList)
+    } as unknown as PostRepository
 
-  beforeEach(async () => {
-    await mockConnection.create()
-    postRepositoryMock.getAll = jest.fn()
-      .mockImplementation(() => Promise.resolve(mockPostList))
+    const service = new GetAllPostService(postRepositoryMock)
+    const posts = await service.execute()
+
+    expect(postRepositoryMock.getAll).toHaveBeenCalledTimes(1)
+    expect(posts).toEqual(mockPostList)
   })
 
-  afterEach(async () => {
-    await mockConnection.close()
-  })
-  it('get all posts', async () => {
-    const posts = await getAllPostService.execute()
+  it('retorna lista vazia dos posts', async () => {
+    const postRepositoryMock = {
+      getAll: jest.fn().mockResolvedValue([])
+    } as unknown as PostRepository
 
-    expect(postRepositoryMock.getAll).toHaveBeenCalled()
-    expect(posts).toMatchObject(mockPostList)
+    const service = new GetAllPostService(postRepositoryMock)
+    const posts = await service.execute()
+
+    expect(postRepositoryMock.getAll).toHaveBeenCalledTimes(1)
+    expect(posts).toEqual([])
+  })
+
+  it('lança erro quando o repositório falha', async () => {
+    const postRepositoryMock = {
+      getAll: jest.fn().mockRejectedValue(new Error('Falha no banco'))
+    } as unknown as PostRepository
+
+    const service = new GetAllPostService(postRepositoryMock)
+
+    await expect(service.execute()).rejects.toThrow(new Error('Falha no banco'))
+    expect(postRepositoryMock.getAll).toHaveBeenCalledTimes(1)
   })
 })
